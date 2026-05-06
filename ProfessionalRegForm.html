@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Registration Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <div class="hero">
+            <h1>Registration Form</h1>
+            <p>Fill in your details below. The form includes live validation, password visibility toggle, confirm password, designation, and skills selection.</p>
+        </div>
+
+        <div class="layout">
+            <section class="card">
+                <div class="card-header">
+                    <h2>Create Your Profile</h2>
+                    <span>Fields marked with validation will show instant feedback.</span>
+                </div>
+
+                <form onsubmit="return valid(event)">
+                    <div class="grid">
+                        <div class="field">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" placeholder="Enter your name" oninput="fun1()">
+                            <div id="e_name" class="error"></div>
+                        </div>
+
+                        <div class="field">
+                            <label for="email">Email</label>
+                            <input type="text" id="email" placeholder="example.name@gmail.com" oninput="fun3()">
+                            <div id="e_email" class="error"></div>
+                        </div>
+
+                        <div class="field">
+                            <label for="pass">Password</label>
+                            <div class="password-row">
+                                <input type="password" id="pass" placeholder="Start with capital, add number and special char" oninput="fun2()">
+                                <button type="button" class="toggle-btn" onclick="togglePassword()">Show</button>
+                            </div>
+                            <div class="helper">Format: first capital letter, then small letters, one number, one special character.</div>
+                            <div id="e_pass" class="error"></div>
+                        </div>
+
+                        <div class="field">
+                            <label for="cpass">Confirm Password</label>
+                            <input type="password" id="cpass" placeholder="Re-enter password" oninput="fun8()">
+                            <div id="e_cpass" class="error"></div>
+                        </div>
+
+                        <div class="field">
+                            <label for="number">Mobile Number</label>
+                            <input type="number" id="number" placeholder="10-digit mobile number" oninput="fun4()">
+                            <div id="e_number" class="error"></div>
+                        </div>
+
+                        <div class="field">
+                            <label for="designation">Designation</label>
+                            <div class="custom-select" id="designationWrap">
+                                <button type="button" class="select-trigger" id="designationTrigger" onclick="toggleDesignationOptions()">Select designation</button>
+                                <input type="hidden" id="designation" value="select designation" oninput="fun6()">
+                                <div class="select-options" id="designationOptions">
+                                    <button type="button" onclick="selectDesignation('student', 'Student')">Student</button>
+                                    <button type="button" onclick="selectDesignation('developer', 'Developer')">Developer</button>
+                                    <button type="button" onclick="selectDesignation('designer', 'Designer')">Designer</button>
+                                    <button type="button" onclick="selectDesignation('tester', 'Tester')">Tester</button>
+                                </div>
+                            </div>
+                            <div id="e_course" class="error"></div>
+                        </div>
+
+                        <div class="field full">
+                            <label>Gender</label>
+                            <div class="radio-group">
+                                <label class="radio-item"><input type="radio" value="male" name="gen" onchange="fun5()"> Male</label>
+                                <label class="radio-item"><input type="radio" value="female" name="gen" onchange="fun5()"> Female</label>
+                                <label class="radio-item"><input type="radio" value="other" name="gen" onchange="fun5()"> Other</label>
+                            </div>
+                            <div id="e_gen" class="error"></div>
+                        </div>
+
+                        <div class="field full">
+                            <label>Skills</label>
+                            <div class="checkbox-group">
+                                <label class="check-item"><input type="checkbox" value="HTML" name="game" onchange="fun7()"> HTML</label>
+                                <label class="check-item"><input type="checkbox" value="CSS" name="game" onchange="fun7()"> CSS</label>
+                                <label class="check-item"><input type="checkbox" value="JavaScript" name="game" onchange="fun7()"> JavaScript</label>
+                                <label class="check-item"><input type="checkbox" value="Bootstrap" name="game" onchange="fun7()"> Bootstrap</label>
+                            </div>
+                            <div id="e_game" class="error"></div>
+                        </div>
+
+                        <div class="field full">
+                            <label>Form Actions</label>
+                            <div class="actions">
+                                <button type="submit" class="btn btn-primary">Submit</button>
+                                <button type="reset" class="btn btn-secondary" onclick="clearPreview()">Reset</button>
+                            </div>
+                            <div id="e_submit" class="status"></div>
+                        </div>
+                    </div>
+                </form>
+            </section>
+            <aside class="card summary">
+                <div class="summary-box">
+                    <h3>Submitted Data</h3>
+                    <div id="records" class="empty">Your submitted information will appear here after successful validation.</div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script>
+        function fun1() {
+            var x = document.getElementById("name").value.trim();
+            var e = document.getElementById("e_name");
+            var p = /^[A-Z]{1}[a-z]{2,}[ ][a-zA-Z]{1}[a-z]{1,}$/;
+
+
+              
+            if (!x) {
+                e.innerHTML = "Enter name";
+                e.style.color = "var(--danger)";
+                return false;
+            } else if (p.test(x) === false) {
+                e.innerHTML = "Name should start with one capital letter followed by at least two small letters";
+                e.style.color = "var(--danger)";
+                return false;
+            } else {
+                e.innerHTML = "Name is valid";
+                e.style.color = "var(--success)";
+                return true;
+            }
+        }
+
+        function fun2() {
+            var x = document.getElementById("pass").value;
+            var e = document.getElementById("e_pass");
+            var p = /^(?=.*[a-z])(?=.*[0-9])(?=.*[@#$%&])[A-Z][A-Za-z0-9@#$%&]*$/;
+
+            if (!x) {
+                e.innerHTML = "Enter password";
+                e.style.color = "var(--danger)";
+                return false;
+            } else if (p.test(x) === false) {
+                e.innerHTML = "Password must start with a capital letter and include lowercase letters, one number, and one special character";
+                e.style.color = "var(--danger)";
+                return false;
+            } else {
+                e.innerHTML = "Password is valid";
+                e.style.color = "var(--success)";
+                return true;
+            }
+        }
+
+        function fun8() {
+            var password = document.getElementById("pass").value;
+            var confirmPassword = document.getElementById("cpass").value;
+            var e = document.getElementById("e_cpass");
+
+            if (!confirmPassword) {
+                e.innerHTML = "Confirm your password";
+                e.style.color = "var(--danger)";
+                return false;
+            } else if (password !== confirmPassword) {
+                e.innerHTML = "Passwords do not match";
+                e.style.color = "var(--danger)";
+                return false;
+            } else {
+                e.innerHTML = "Passwords match";
+                e.style.color = "var(--success)";
+                return true;
+            }
+        }
+
+        function fun3() {
+            var x = document.getElementById("email").value.trim();
+            var e = document.getElementById("e_email");
+            var p = /^[a-z0-9.]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+
+            if (!x) {
+                e.innerHTML = "Enter email";
+                e.style.color = "var(--danger)";
+                return false;
+            } else if (p.test(x) === false) {
+                e.innerHTML = "Enter a valid email like user.name@domain.com";
+                e.style.color = "var(--danger)";
+                return false;
+            } else {
+                e.innerHTML = "Email is valid";
+                e.style.color = "var(--success)";
+                return true;
+            }
+        }
+
+        function fun4() {
+            var x = document.getElementById("number").value;
+            var e = document.getElementById("e_number");
+            var p = /^[9876]\d{9}$/;
+
+            if (!x) {
+                e.innerHTML = "Enter mobile number";
+                e.style.color = "var(--danger)";
+                return false;
+            } else if (p.test(x) === false) {
+                e.innerHTML = "Mobile number must start with 9, 8, 7, or 6 and contain 10 digits";
+                e.style.color = "var(--danger)";
+                return false;
+            } else {
+                e.innerHTML = "Mobile number looks good";
+                e.style.color = "var(--success)";
+                return true;
+            }
+        }
+
+        function fun5() {
+            var x = document.getElementsByName("gen");
+            var e = document.getElementById("e_gen");
+            var i;
+            var gender;
+
+            for (i = 0; i < x.length; i++) {
+                if (x[i].checked) {
+                    gender = x[i];
+                    break;
+                }
+            }
+
+            if (!gender) {
+                e.innerHTML = "Select gender";
+                e.style.color = "var(--danger)";
+                return false;
+            } else {
+                e.innerHTML = "Gender selected";
+                e.style.color = "var(--success)";
+                return true;
+            }
+        }
+
+        function fun6() {
+            var x = document.getElementById("designation").value;
+            var e = document.getElementById("e_course");
+
+            if (x === "select designation") {
+                e.innerHTML = "Select a designation";
+                e.style.color = "var(--danger)";
+                return false;
+            } else {
+                e.innerHTML = "Designation selected";
+                e.style.color = "var(--success)";
+                return true;
+            }
+        }
+
+        function toggleDesignationOptions() {
+            var options = document.getElementById("designationOptions");
+            var wrap = document.getElementById("designationWrap");
+            var isOpen = wrap.classList.contains("open");
+
+            wrap.classList.toggle("open", !isOpen);
+            options.setAttribute("aria-hidden", isOpen ? "true" : "false");
+        }
+
+        function selectDesignation(value, label) {
+            var designation = document.getElementById("designation");
+            var trigger = document.getElementById("designationTrigger");
+            var wrap = document.getElementById("designationWrap");
+
+            designation.value = value;
+            trigger.innerHTML = label;
+            wrap.classList.remove("open");
+            fun6();
+        }
+
+        document.addEventListener("click", function (event) {
+            var wrap = document.getElementById("designationWrap");
+            if (wrap && !wrap.contains(event.target)) {
+                wrap.classList.remove("open");
+            }
+        });
+
+        function fun7() {
+            var x = document.getElementsByName("game");
+            var e = document.getElementById("e_game");
+            var game = [];
+            var i;
+
+            for (i = 0; i < x.length; i++) {
+                if (x[i].checked) {
+                    game.push(x[i].value);
+                }
+            }
+
+            if (game.length === 0) {
+                e.innerHTML = "Select at least one skill";
+                e.style.color = "var(--danger)";
+                return false;
+            } else {
+                e.innerHTML = "Skills selected";
+                e.style.color = "var(--success)";
+                return true;
+            }
+        }
+
+        function togglePassword() {
+            var pass = document.getElementById("pass");
+            var button = document.querySelector(".toggle-btn");
+
+            if (pass.type === "password") {
+                pass.type = "text";
+                button.innerHTML = "Hide";
+            } else {
+                pass.type = "password";
+                button.innerHTML = "Show";
+            }
+        }
+
+        function valid(event) {
+            event.preventDefault();
+            var submitMessage = document.getElementById("e_submit");
+            var isValid = fun1() && fun2() && fun8() && fun3() && fun4() && fun5() && fun6() && fun7();
+
+            if (isValid) {
+                submitMessage.className = "status success";
+                submitMessage.innerHTML = "Your form is submitted successfully.";
+                display();
+                return true;
+            }
+
+            submitMessage.className = "status error";
+            submitMessage.innerHTML = "Please fix the highlighted fields before submitting.";
+            return false;
+        }
+
+        function display() {
+            var g = document.getElementsByName("gen");
+            var gender = "";
+            var i;
+
+            for (i = 0; i < g.length; i++) {
+                if (g[i].checked) {
+                    gender = g[i].value;
+                    break;
+                }
+            }
+
+            var x = document.getElementsByName("game");
+            var game = [];
+            var j;
+
+            for (j = 0; j < x.length; j++) {
+                if (x[j].checked) {
+                    game.push(x[j].value);
+                }
+            }
+
+            var name1 = document.getElementById("name").value;
+            var password1 = document.getElementById("pass").value;
+            var email1 = document.getElementById("email").value;
+            var mobileno1 = document.getElementById("number").value;
+            var gender1 = gender;
+            var game1 = game.join(", ");
+            var designation1 = document.getElementById("designation").value;
+
+            var output = `
+                <h3>Submitted Data</h3>
+                <ul class="record-list">
+                    <li><strong>Name</strong> ${name1}</li>
+                    <li><strong>Password</strong> ${password1}</li>
+                    <li><strong>Email</strong> ${email1}</li>
+                    <li><strong>Mobile</strong> ${mobileno1}</li>
+                    <li><strong>Designation</strong> ${designation1}</li>
+                    <li><strong>Gender</strong> ${gender1}</li>
+                    <li><strong>Skills</strong> ${game1}</li>
+                </ul>`;
+
+            document.getElementById("records").className = "";
+            document.getElementById("records").innerHTML = output;
+        }
+
+        function clearPreview() {
+            document.getElementById("records").className = "empty";
+            document.getElementById("records").innerHTML = "Your submitted information will appear here after successful validation.";
+            document.getElementById("e_submit").className = "status";
+            document.getElementById("e_submit").innerHTML = "";
+        }
+    </script>
+</body>
+</html>

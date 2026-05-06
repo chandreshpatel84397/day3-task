@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <h1 align="center">form</h1>
+</head>
+<body>
+    <form onsubmit="return valid()">
+        <table align="center"  border="1"  cellpadding="10"> >
+            <tr>
+                <td>name:</td>
+                <td><input type="text" id="name" oninput="fun1()"></td>
+                <td><span id="e_name"></span></td>
+            </tr>
+            <tr>
+                <td>password:</td>
+                <td><input type="password" id="pass" oninput="fun2()"></td>
+                <td><span id="e_pass"></span></td>
+            </tr>
+            <tr>
+                <td>email:</td>
+                <td><input type="text" id="email" oninput="fun3()"></td>
+                <td><span id="e_email"></span></td>
+            </tr>
+            <tr>
+                <td>mobileno:</td>
+                <td><input type="number" id="number" oninput="fun4()"></td>
+                <td><span id="e_number"></span></td>
+            </tr>
+            <tr>
+                <td>gender:</td>
+                <td>Male<input type="radio" value="male" name="gen">
+                feMale<input type="radio" value="female" name="gen"></td>
+
+                <td><span id="e_gen"></span></td>
+            </tr>
+        
+            <tr>
+                <td>course:</td>
+                <td> <select id="course">
+                    <option value="select course">select course</option>
+                    <option value="ict">ict</option>
+                     <option value="it">it</option>
+                </select></td>
+                
+                <td><span id="e_course"></span></td>
+            </tr>
+            <tr>
+                <td>Skills:</td>
+                <td><input type="checkbox" value="html" name="game" >HTML
+                <input type="checkbox" value="css" name="game" >CSS          
+                <input type="checkbox" value="javascript" name="game" >JavaScript</td>            
+                <td><span id="e_game"></span></td>
+            </tr>
+           
+            <tr> <td><input type="submit" value="submit" ></td>
+            <td><span id="e_submit"></span></td>  </tr>
+            <tr><td><input type="reset" value="reset" ></td>  </tr>
+
+        </table>
+    </form>
+    <div align="center" id="records" ></div>
+<div align="center"  id="cookieData"></div>
+<div align="center"  id="session"></div>
+
+<div align="center"  id="local"></div>
+
+    <script>
+        function fun1()
+        {
+            var x=document.getElementById("name").value;
+            var e=document.getElementById("e_name");
+            var p=/^[A-Z]{1}[a-z]{2,}$/;
+
+            if(!x)
+        {
+            e.innerHTML="enter name";
+            e.style.color="red";
+            return false;
+        }else if(p.test(x)==false)
+        {
+            e.innerHTML="invalid";
+            e.style.color="red";
+            return false;
+        }else{
+            e.innerHTML="valid";
+            e.style.color="green";
+            return true;
+        }
+        }
+        function fun2()
+        {
+            var x=document.getElementById("pass").value;
+            var e=document.getElementById("e_pass");
+            var p=/^[A-Z][a-z]+[0-9]{1,}[@#$%&]$/;
+
+            if(!x)
+        {
+            e.innerHTML="enter password";
+            e.style.color="red";
+            return false;
+        }else if(p.test(x)==false)
+        {
+            e.innerHTML="invalid The password must Start with 1 uppercase and contain 1 digit and 1 special character";
+            e.style.color="red";
+            return false;
+        }else{
+            e.innerHTML="valid";
+            e.style.color="green";
+            return true;
+        }
+        }
+        function fun3()
+        {
+            var x=document.getElementById("email").value;
+            var e=document.getElementById("e_email");
+            var p=/^[a-z0-9.]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+
+            if(!x)
+        {
+            e.innerHTML="enter email";
+            e.style.color="red";
+            return false;
+        }else if(p.test(x)==false)
+        {
+            e.innerHTML="invalid";
+            e.style.color="red";
+            return false;
+        }else{
+            e.innerHTML="valid";
+            e.style.color="green";
+            return true;
+        }
+        }
+        function fun4()
+        {
+            var x=document.getElementById("number").value;
+            var e=document.getElementById("e_number");
+            var p=/^[9876]\d{9}$/;
+
+            if(!x)
+        {
+            e.innerHTML="enter number";
+            e.style.color="red";
+            return false;
+        }else if(p.test(x)==false)
+        {
+            e.innerHTML="invalid";
+            e.style.color="red";
+            return false;
+        }else{
+            e.innerHTML="valid";
+            e.style.color="green";
+            return true;
+        }
+        }
+        function fun5()
+        {
+            var x=document.getElementsByName("gen");
+            var e=document.getElementById("e_gen");
+            var i;
+            var gender;
+         
+            for(i=0;i<x.length;i++)
+        {
+            if(x[i].checked)
+        {
+            gender=x[i];
+            break;
+        }
+        }
+
+            if(!gender)
+        {
+            e.innerHTML="select gender ";
+            e.style.color="red";
+            return false;
+        }else{
+            e.innerHTML="gender selected";
+            e.style.color="green";
+            return true;
+        }
+        }
+        function fun6()
+        {
+            var x=document.getElementById("course").value;
+            var e=document.getElementById("e_course");
+           
+            if(x==="select course")
+        {
+            e.innerHTML=" course not selected";
+            e.style.color="red";
+            return false;
+        }else{
+            e.innerHTML="course selected";
+            e.style.color="green";
+            return true;
+        }
+        }
+        function fun7()
+        {
+            var x=document.getElementsByName("game");
+            var e=document.getElementById("e_game");
+           var game=[];
+           var i;
+
+           for(i=0;i<x.length;i++)
+           {
+            if(x[i].checked)
+           {
+            game.push(x[i].value);
+            
+           }
+           }
+
+            if(game.length===0)
+        {
+            e.innerHTML="select game";
+            e.style.color="red";
+            return false;
+        }else{
+            e.innerHTML="game selected";
+            e.style.color="green";
+            return true;
+        }
+        }
+        function valid()
+        {
+            event.preventDefault();
+            var e=document.getElementById("e_submit");
+            
+            if(fun1() && fun2() && fun3() && fun4() && fun5() && fun6() && fun7())
+        {
+            e.innerHTML="your form is submitted";
+            e.style.color="green";
+            display();
+            return true;
+        }
+        }
+        function display()
+        {
+            var g=document.getElementsByName("gen");
+            var gender="";
+            var i;
+
+            for (i=0;i<g.length;i++)
+        {
+            if(g[i].checked)
+        {
+            gender=g[i].value;
+            break;
+        }
+        }
+        var x=document.getElementsByName("game");
+        var game=[];
+        var j;
+
+        for(j=0;j<x.length;j++)
+        {
+            if(x[j].checked)
+        {
+            game.push(x[j].value);
+        }
+        }
+        var name1=document.getElementById("name").value;
+         var password1=document.getElementById("pass").value;
+         var email1=document.getElementById("email").value;
+        var mobileno1=document.getElementById("number").value;
+        var gender1=gender;
+        var game1=game.join(",");
+        var course1=document.getElementById("course").value;
+
+       var output= `<h2 align="center">submitted data</h2>
+
+       <table align="center" border="1" cellpadding="10">
+        <tr><th>feild</th><th>data</th></tr>
+        <tr><td>name:</td><td>${name1}</td></tr>
+        <tr><td>password:</td><td>${password1}</td></tr>
+        <tr><td>gmail:</td><td>${email1}</td></tr>
+        <tr><td>mobileno:</td><td>${mobileno1}</td></tr>
+        <tr><td>course:</td><td>${course1}</td></tr>
+        <tr><td>gender:</td><td>${gender1}</td></tr>
+        <tr><td>game:</td><td>${game1}</td></tr>
+
+        </table> `;
+    
+        document.getElementById("records").innerHTML += output;
+
+
+
+    
+
+        }
+
+    </script>
+   </body>
+</html>
